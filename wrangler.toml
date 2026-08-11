@@ -1,0 +1,21 @@
+name = "jib-be-jib-telegram"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Non-secret configuration. The API base URL for jib-be-jib-api is not
+# sensitive, so it lives here as a plain var. Everything else that can
+# authenticate a caller (bot token, webhook secret, API secret) is set
+# with `wrangler secret put` and must NEVER be committed to this file.
+[vars]
+API_URL = "https://jib-be-jib-api.emadg-dev.workers.dev"
+
+# Secrets (set via `wrangler secret put <NAME>`, one per environment):
+#   TELEGRAM_BOT_TOKEN     - token from @BotFather, used to call the Telegram API
+#   TELEGRAM_WEBHOOK_SECRET - random string, also passed to setWebhook as secret_token,
+#                             used to verify inbound requests are really from Telegram
+#   API_SECRET             - shared secret sent to jib-be-jib-api on every internal call
+
+# Optional: separate config per environment, e.g.
+# [env.staging.vars]
+# API_URL = "https://jib-be-jib-api-staging.<your-subdomain>.workers.dev"

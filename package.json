@@ -1,0 +1,22 @@
+{
+  "name": "jib-be-jib-telegram",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Telegram bot gateway for jib-be-jib. Talks to Telegram on one side and to the jib-be-jib-api Worker on the other. No business logic lives here.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail",
+    "typecheck": "tsc --noEmit",
+    "set-webhook": "node scripts/set-webhook.mjs",
+    "delete-webhook": "node scripts/delete-webhook.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "wrangler": "^3.90.0",
+    "@cloudflare/workers-types": "^4.20241112.0",
+    "@types/bun": "latest"
+  },
+  "module": "src/index.ts",
+  "type": "module"
+}
